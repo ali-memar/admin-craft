@@ -142,3 +142,8 @@ Filter values reach the API as strings (or string arrays), the same as from a pa
 - shows a toast with the body's `error`, unless the call passes `silent: true`
 - logs out on a 401: the token and the query cache are cleared and the app goes to `/auth`, without a reload
 - reads per-field messages from `{ "errors": { "name": "…" } }`. In a form's `onSubmit`, `applyApiFieldErrors(formApi, error)` shows them under the fields (see the product form).
+
+## Forms and dialogs
+
+- Enter submits a form. Ctrl+Enter (⌘+Enter on a Mac) does too, from a textarea as well, and presses a confirm dialog's OK.
+- In a dialog, `DialogHeader` goes first and `DialogFooter` last, inside the form: they stay in view while the rest scrolls.

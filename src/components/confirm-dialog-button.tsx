@@ -128,6 +128,7 @@ export function ConfirmDialog({
         <AlertDialogFooter>
           <AlertDialogCancel disabled={busy}>{cancelTitle || m.cancel()}</AlertDialogCancel>
           <Button
+            aria-keyshortcuts="Control+Enter Meta+Enter"
             autoFocus={!confirmText}
             onClick={handleConfirm}
             variant={okVariant}
