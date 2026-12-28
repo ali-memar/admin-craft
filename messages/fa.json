@@ -14,6 +14,8 @@
   "cancel": "انصراف",
   "clear": "پاک کردن",
   "confirm": "تأیید",
+  "copied_to_clipboard": "کپی شد",
+  "copy": "کپی",
   "dark": "تیره",
   "delete_item": "حذف {item}",
   "delete_success": "با موفقیت حذف شد",

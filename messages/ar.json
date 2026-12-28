@@ -14,6 +14,8 @@
   "cancel": "إلغاء",
   "clear": "مسح",
   "confirm": "تأكيد",
+  "copied_to_clipboard": "تم النسخ",
+  "copy": "نسخ",
   "dark": "مظلم",
   "delete_item": "حذف {item}",
   "delete_success": "تم الحذف بنجاح",
