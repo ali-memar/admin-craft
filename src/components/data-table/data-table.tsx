@@ -34,6 +34,7 @@ import {
 } from "@/components/data-table/components/filter-bar";
 import { Pagination } from "@/components/data-table/components/pagination";
 import { StatStrip } from "@/components/data-table/components/stat-strip";
+import { TableContextMenu } from "@/components/data-table/components/table-context-menu";
 import { TableView } from "@/components/data-table/components/table-view";
 import { TableProvider } from "@/components/data-table/table-context";
 import { useDataTableQueryState } from "@/components/data-table/use-data-table-query-state";
@@ -236,7 +237,8 @@ export function DataTable<TData extends RowData>({
           {stats && <StatStrip stats={stats} values={data?.additional} loading={isPending} />}
 
           {/* Skeletons only on first load; later fetches dim the rows that are already there. */}
-          <div
+          <TableContextMenu
+            onRefresh={() => refetch({ cancelRefetch: false })}
             aria-busy={isFetching}
             className={cn("flex min-h-0 flex-1 flex-col transition-opacity", isFetching && !isPending && "opacity-60")}
           >
@@ -264,7 +266,7 @@ export function DataTable<TData extends RowData>({
                 )
               }
             />
-          </div>
+          </TableContextMenu>
 
           {/*
             Under the rows; on a phone, where the page scrolls, pinned to the screen's bottom while they run past it. While rows are picked it holds what to do with them,

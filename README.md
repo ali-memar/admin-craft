@@ -83,6 +83,8 @@ A column's `size` is its width, and the one marked `meta: { grow: true }` takes 
 
 Row actions go last, in `<div className="flex items-center justify-end gap-1">`, as icon-only `variant="ghost" size="icon"` buttons. `DialogButton` and `ConfirmDialogButton` take a `tooltip`, which is also their `aria-label`. Edit is the `Edit` icon; Delete is `Trash2` with `text-destructive hover:text-destructive`.
 
+A right-click on a row (a long press on a phone) offers what its `RowActions` menu does, copying the cell's value, clearing the filters and a refresh. In a text box or on a link, the browser's own menu stays.
+
 The table's own tools are 32px (`size="icon-sm"`); give the buttons in `actions` `size="sm"` to match.
 
 ### Totals

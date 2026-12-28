@@ -124,5 +124,8 @@
   "dashboard_view_all": "مشاهده همه",
   "dashboard_left": "{count} عدد مانده",
   "table_resize_column": "برای تغییر عرض بکشید؛ با دوبار کلیک به حالت اول برمی‌گردد",
-  "table_reset_widths": "بازگرداندن عرض ستون‌ها"
+  "table_reset_widths": "بازگرداندن عرض ستون‌ها",
+  "copied": "کپی شد",
+  "copy_failed": "کپی نشد.",
+  "copy_x": "کپی «{x}»"
 }

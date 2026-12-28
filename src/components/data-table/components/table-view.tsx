@@ -169,6 +169,7 @@ export function TableView({ isLoading, rowHeight, empty = m.table_no_results() }
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
+                data-row-id={row.id}
                 data-state={row.getIsSelected() ? "selected" : undefined}
                 className="group/row border-border/60"
                 style={{ height: rowHeight }}
@@ -176,6 +177,7 @@ export function TableView({ isLoading, rowHeight, empty = m.table_no_results() }
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
+                    data-column-id={cell.column.id}
                     className={cn(
                       // Cut off what doesn't fit, but not a checkbox's, whose click area reaches past its box.
                       "py-0 [&:not(:has([role=checkbox]))]:overflow-hidden",
