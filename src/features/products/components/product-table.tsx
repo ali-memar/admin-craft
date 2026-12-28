@@ -98,7 +98,7 @@ export const ProductTable = () => {
         header: m.products_stock(),
         enableSorting: true,
         cell: ({ row }) => formatNumber(row.original.stock),
-        size: 72,
+        size: 88,
         meta: { align: "end", showFrom: "md" },
       },
       {

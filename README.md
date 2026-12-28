@@ -79,6 +79,8 @@ Wherever something with icons is picked, its options carry them too: a filter op
 
 A column of numbers or money takes `meta: { align: "end" }`, and its header, cells and loading skeleton line up on the end; ids stay at the start. One value per column: a second number (a discount) is its own column, not a line under the first. The id column's header is "#", with `meta: { label }` to name it in the View menu.
 
+A column's `size` is its width, and the one marked `meta: { grow: true }` takes what's left. Every column that holds a value, but the last, can be dragged wider or narrower by its header's end edge; a double click puts it back, and «Reset column widths» in the View menu puts them all back. A DataTable keeps the widths in this browser.
+
 Row actions go last, in `<div className="flex items-center justify-end gap-1">`, as icon-only `variant="ghost" size="icon"` buttons. `DialogButton` and `ConfirmDialogButton` take a `tooltip`, which is also their `aria-label`. Edit is the `Edit` icon; Delete is `Trash2` with `text-destructive hover:text-destructive`.
 
 The table's own tools are 32px (`size="icon-sm"`); give the buttons in `actions` `size="sm"` to match.

@@ -2,6 +2,7 @@ import { m } from "@/paraglide/messages.js";
 import {
   ColumnDef,
   ColumnFiltersState,
+  ColumnSizingState,
   RowData,
   RowSelectionState,
   SortingState,
@@ -87,10 +88,12 @@ export function DataTable<TData extends RowData>({
   getRowId,
   onDeleteRows,
 }: DataTableProps<TData>) {
-  // Kept per table in this browser: which columns show, and the page size while the URL has none.
+  // Kept per table in this browser: which columns show, the widths they were dragged to, and the page size while the
+  // URL has none.
   const [columnVisibility, setColumnVisibility] = useLocalStorage(`table:${queryKey}:columns`, () =>
     getInitialColumnVisibility(columns),
   );
+  const [columnSizing, setColumnSizing] = useLocalStorage<ColumnSizingState>(`table:${queryKey}:widths`, {});
   const [pageSize, setPageSize] = useLocalStorage(`table:${queryKey}:page-size`, 10);
 
   const {
@@ -155,6 +158,7 @@ export function DataTable<TData extends RowData>({
       sorting,
       columnFilters,
       columnVisibility,
+      columnSizing,
       rowSelection,
     },
     meta: { filters, id: queryKey },
@@ -164,6 +168,7 @@ export function DataTable<TData extends RowData>({
       setPage({ index: next.pageIndex + 1, size: next.pageSize });
     },
     onColumnVisibilityChange: setColumnVisibility,
+    onColumnSizingChange: setColumnSizing,
     // From the latest pick, not this render's: two quick clicks would otherwise keep only the second.
     onRowSelectionChange: (updater) =>
       setPicked((prev) => {

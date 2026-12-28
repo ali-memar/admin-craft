@@ -122,5 +122,7 @@
   "dashboard_latest_orders": "Latest orders",
   "dashboard_low_stock": "Low stock",
   "dashboard_view_all": "View all",
-  "dashboard_left": "{count} left"
+  "dashboard_left": "{count} left",
+  "table_resize_column": "Drag to resize, double-click to reset",
+  "table_reset_widths": "Reset column widths"
 }
