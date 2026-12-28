@@ -12,7 +12,7 @@ import { OrderForm } from "@/features/orders/components/order-form";
 
 // DummyJSON filters carts by customer only.
 const filters: FilterDef[] = [
-  { name: "customer", label: m.orders_customer, type: "select", useOptions: useCustomerOptions },
+  { name: "customer", label: m.orders_customer, type: "select", useOptions: useCustomerOptions, column: "customer" },
 ];
 
 // To the cent: the subtraction leaves float dust (14.230000000000004), which an export would carry.

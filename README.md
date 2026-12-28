@@ -101,6 +101,7 @@ Pass `filters` and the table shows a filter bar above the rows:
 
 - **Pinned filters** (`pinned: true`) sit first in the table's header (on a phone, in its top row, outside the ⋮ menu) and apply as you type. That's where a table's search box goes, never behind «+ Filter». Its label says what it searches.
 - **The rest** are added from «+ Filter», a searchable list, so a table with many filters stays easy to use. Each set filter shows as a chip, e.g. «Status: Pending, Shipped». Clicking a chip edits that filter alone in a popover, and its × removes it. A «+» after the chips adds another.
+- **A column's own filter** (`column: "customer"`, the column's id) is a box under that column's name instead. While the column is hidden, or left out of a narrow table, the filter is behind «+ Filter» again.
 - **Changes apply at once**, as in Linear: there's no Apply button. Picking an option applies right away; typing applies after a short pause.
 
 Every filter has a `name` (its URL key), a `label` (a message function) and a `type`; the bar draws the editor for the type:
@@ -113,7 +114,7 @@ Every filter has a `name` (its URL key), a `label` (a message function) and a `t
 | `number`                 |             | A range: a «from» and a «to» box, either of which may be empty. The value is `"min..max"` (`"100.."`, `"..500"`); `parseRange` splits it for the API.                     |
 | `custom`                 | `input`     | Your own field, reading its name and value from the form's field context.                                                                                                   |
 
-Any filter can also be `pinned`, set `formatValue` (how the chip reads the value; for a `number`, each end) and `onValueChange`.
+Any filter can also be `pinned` or have a `column`, set `formatValue` (how the chip reads the value; for a `number`, each end) and `onValueChange`.
 
 ```tsx
 const filters: FilterDef[] = [

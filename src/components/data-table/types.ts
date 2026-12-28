@@ -59,6 +59,11 @@ export type FilterDef = {
   /** Always shown, first in the table's header, applied as you type (e.g. a search box), instead of behind "+ Filter". */
   pinned?: boolean;
   /**
+   * The id of the column it filters: its editor is then a box under that column's name, instead of behind "+ Filter".
+   * While the column isn't on screen (hidden, or left out of a narrow table), it's behind "+ Filter" again.
+   */
+  column?: string;
+  /**
    * How the value reads on the chip. Defaults to the options' labels, the date, or the value(s) joined with commas.
    * For a `number` it formats one end of the range (e.g. `$1,250`).
    */

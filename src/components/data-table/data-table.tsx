@@ -9,7 +9,7 @@ import {
   useTable,
 } from "@tanstack/react-table";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalStorage } from "usehooks-ts";
 import { RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -189,12 +189,13 @@ export function DataTable<TData extends RowData>({
   });
 
   const picking = table.getSelectedRowModel().rows.length > 0;
+  const container = useRef<HTMLDivElement>(null);
 
   return (
     <TableProvider table={table}>
-      <FilterBarProvider>
+      <FilterBarProvider container={container}>
         {/* Fills the height it's given: the rows take what the title, tools and footer leave, and scroll in it. */}
-        <div className="flex min-h-0 flex-1 flex-col">
+        <div ref={container} className="flex min-h-0 flex-1 flex-col">
           <DataTableActions
             title={title}
             search={<PinnedFilters />}

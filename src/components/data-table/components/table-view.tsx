@@ -1,5 +1,7 @@
 import { m } from "@/paraglide/messages.js";
 import { CellTooltip } from "@/components/data-table/components/cell-tooltip";
+import { ColumnFilter, ResetColumnFilters } from "@/components/data-table/components/column-filter";
+import { useHasColumnFilters } from "@/components/data-table/components/filter-bar";
 import { ResizeHandle } from "@/components/data-table/components/resize-handle";
 import { DataTableSortHeader, getAriaSort } from "@/components/data-table/components/sort-header";
 import { useTableContext } from "@/components/data-table/table-context";
@@ -50,6 +52,7 @@ export function TableView({ isLoading, rowHeight, empty = m.table_no_results() }
   // The column whose edge is being dragged.
   const [resizing, setResizing] = useState<string | null>(null);
 
+  const hasColumnFilters = useHasColumnFilters();
   const columns = table.getVisibleLeafColumns();
   const last = columns.at(-1);
   const sizes = table.state.columnSizing;
@@ -97,7 +100,9 @@ export function TableView({ isLoading, rowHeight, empty = m.table_no_results() }
           } as React.CSSProperties
         }
       >
-        <TableHeader className="sticky top-0 z-10 bg-background">
+        {/* The line under it is its last cells' shadow, not a border: a collapsed one stays behind when the header
+            sticks, and the rows show through the gap. */}
+        <TableHeader className="sticky top-0 z-10 bg-background [&_tr]:border-b-0 [&_tr:last-child>th]:shadow-[inset_0_-1px_0_var(--color-border)]">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id} className="hover:bg-transparent">
               {headerGroup.headers.map((header) => (
@@ -106,8 +111,7 @@ export function TableView({ isLoading, rowHeight, empty = m.table_no_results() }
                   data-column-id={header.column.id}
                   aria-sort={getAriaSort(header.column)}
                   className={cn(
-                    // Its line under it as a shadow: a collapsed border stays behind when the header sticks.
-                    "group/head relative h-9 text-xs font-normal text-muted-foreground shadow-[inset_0_-1px_0_var(--color-border)]",
+                    "group/head relative h-9 text-xs font-normal text-muted-foreground",
                     header.column !== filler && "w-(--size)",
                     columnClass(header.column.columnDef.meta),
                     resizing === header.column.id && RESIZE_LINE,
@@ -131,6 +135,23 @@ export function TableView({ isLoading, rowHeight, empty = m.table_no_results() }
               ))}
             </TableRow>
           ))}
+          {hasColumnFilters && (
+            <TableRow className="hover:bg-transparent has-aria-expanded:bg-transparent">
+              {columns.map((column) => (
+                <TableHead
+                  key={column.id}
+                  className={cn(
+                    "h-auto px-1.5 pb-2",
+                    columnClass(column.columnDef.meta),
+                    resizing === column.id && RESIZE_LINE,
+                  )}
+                >
+                  <ColumnFilter columnId={column.id} />
+                  {column === last && !column.accessorFn && <ResetColumnFilters />}
+                </TableHead>
+              ))}
+            </TableRow>
+          )}
         </TableHeader>
         <TableBody>
           {isLoading ? (
