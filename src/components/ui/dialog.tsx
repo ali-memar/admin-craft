@@ -47,11 +47,12 @@ function DialogContent({
     <>
       <DialogOverlay className={overlayClassName} />
       {/* A dialog is at most as tall as the window: its body scrolls, between a header and a footer that stay in view.
-          In a grid, `m-auto` centers it. */}
+          In a grid, `m-auto` centers it. It sets its own text styles, or one opened from a table's cell takes the
+          cell's (`whitespace-nowrap`), as it's inside it on the page. */}
       <DialogPrimitive.DialogViewport className="fixed inset-0 grid overflow-y-auto overscroll-contain py-4">
         <DialogPrimitive.DialogContent
           className={cn(
-            "group/dialog-content relative m-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] scroll-py-18 flex-col gap-6 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 ease-out outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95",
+            "group/dialog-content relative m-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] scroll-py-18 flex-col gap-6 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 text-start text-sm font-normal whitespace-normal text-popover-foreground ring-1 ring-foreground/10 duration-100 ease-out outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95",
             className,
           )}
           onScroll={(event) => {
