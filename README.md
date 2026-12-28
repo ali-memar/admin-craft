@@ -147,3 +147,8 @@ Filter values reach the API as strings (or string arrays), the same as from a pa
 
 - Enter submits a form. Ctrl+Enter (⌘+Enter on a Mac) does too, from a textarea as well, and presses a confirm dialog's OK.
 - In a dialog, `DialogHeader` goes first and `DialogFooter` last, inside the form: they stay in view while the rest scrolls.
+- A `ConfirmDialogButton` with a `confirmText` asks for it to be typed, and has a button that copies it.
+
+## Dates
+
+In Persian, dates are shown and picked in the Jalali calendar, and "This month" is a Jalali month; the other languages use the Gregorian one. That's `isJalali` in `src/lib/date.ts`. Show a date with `formatDate`, or `inCalendar(date).format(…)`, rather than `dayjs(date).format(…)`, and pick one with `DateCalendar`. The API and the URL get ISO strings either way.
