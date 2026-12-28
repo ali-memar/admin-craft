@@ -87,6 +87,20 @@ A right-click on a row (a long press on a phone) offers what its `RowActions` me
 
 The table's own tools are 32px (`size="icon-sm"`); give the buttons in `actions` `size="sm"` to match.
 
+### Picked rows
+
+Give the table `getRowId`, and its rows can be picked; while any are, a bar over the footer exports them as a CSV and offers the table's `bulkActions`:
+
+```tsx
+const bulkActions: BulkAction<Product>[] = [
+  { label: m.table_delete, icon: Trash2, destructive: true, run: ({ productId }) => deleteProduct(productId, true) },
+];
+
+<DataTable getRowId={productKey} getRowLabel={productLabel} bulkActions={bulkActions} … />;
+```
+
+`run` is for one row. The action's dialog lists the picked rows by `getRowLabel`, runs them a few at a time and shows each one's result, with the API's message under one that failed. «Stop» leaves the rest, and «Try Again» runs whatever isn't done. So `run`'s API call passes `silent: true`, or each failure would show a toast too.
+
 ### Totals
 
 `stats` puts a tile per total over the table, declared up front so nothing shifts when they load. The numbers come from the `additional` that `queryFn` returns with the page, and cover the whole filtered list, not just the page:

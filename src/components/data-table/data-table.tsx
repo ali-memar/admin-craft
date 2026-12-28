@@ -8,7 +8,7 @@ import {
   SortingState,
   useTable,
 } from "@tanstack/react-table";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalStorage } from "usehooks-ts";
 import { RefreshCcw } from "lucide-react";
@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import {
+  BulkAction,
   DataTableFeatures,
   dataTableFeatures,
   DataTableQueryParams,
@@ -58,11 +59,13 @@ interface DataTableProps<TData extends RowData> {
   rowHeight?: number;
   /**
    * A row's key, e.g. its id. Given, rows can be picked (a checkbox column), and a bar acts on what's picked: Export,
-   * and Delete with `onDeleteRows`. Must be stable, as `columns`.
+   * and the `bulkActions`. Must be stable, as `columns`.
    */
   getRowId?: (row: TData) => string;
-  /** Deletes the picked rows. Return the mutation's promise: a failure keeps the confirm dialog open. */
-  onDeleteRows?: (rows: TData[]) => Promise<unknown>;
+  /** What a row is called where picked ones are listed, e.g. its name. Its id by default. */
+  getRowLabel?: (row: TData) => string;
+  /** What can be done to the picked rows, e.g. delete them. The table reloads after each run. */
+  bulkActions?: BulkAction<TData>[];
 }
 
 const NOTHING_PICKED: RowSelectionState = {};
@@ -87,7 +90,8 @@ export function DataTable<TData extends RowData>({
   stats,
   rowHeight = 44,
   getRowId,
-  onDeleteRows,
+  getRowLabel,
+  bulkActions = [],
 }: DataTableProps<TData>) {
   // Kept per table in this browser: which columns show, the widths they were dragged to, and the page size while the
   // URL has none.
@@ -131,6 +135,8 @@ export function DataTable<TData extends RowData>({
     // Keep showing the current page while the next one loads.
     placeholderData: keepPreviousData,
   });
+
+  const queryClient = useQueryClient();
 
   // The refresh icon turns while a load runs and, once it's done, finishes the turn it's on (stopping where it
   // started) rather than snapping back from wherever it was.
@@ -283,7 +289,14 @@ export function DataTable<TData extends RowData>({
             >
               <Pagination />
             </div>
-            {getRowId && <BulkBar name={queryKey} onDelete={onDeleteRows} />}
+            {getRowId && (
+              <BulkBar
+                name={queryKey}
+                actions={bulkActions}
+                labelOf={getRowLabel}
+                onRan={() => queryClient.invalidateQueries({ queryKey: [queryKey] })}
+              />
+            )}
           </div>
         </div>
       </FilterBarProvider>

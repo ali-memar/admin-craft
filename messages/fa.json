@@ -127,5 +127,10 @@
   "table_reset_widths": "بازگرداندن عرض ستون‌ها",
   "copied": "کپی شد",
   "copy_failed": "کپی نشد.",
-  "copy_x": "کپی «{x}»"
+  "copy_x": "کپی «{x}»",
+  "close": "بستن",
+  "table_stop": "توقف",
+  "table_x_done": "{count} انجام شد",
+  "table_x_failed": "{count} ناموفق",
+  "table_x_left": "{count} مانده"
 }

@@ -127,5 +127,10 @@
   "table_reset_widths": "Reset column widths",
   "copied": "Copied",
   "copy_failed": "Couldn't copy it.",
-  "copy_x": "Copy “{x}”"
+  "copy_x": "Copy “{x}”",
+  "close": "Close",
+  "table_stop": "Stop",
+  "table_x_done": "{count} done",
+  "table_x_failed": "{count} failed",
+  "table_x_left": "{count} left"
 }

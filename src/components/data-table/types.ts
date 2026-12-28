@@ -94,6 +94,22 @@ export type FilterDef = {
     }
 );
 
+/**
+ * Something to do to the picked rows, from the bar that shows while there are any: a confirm dialog lists them, then
+ * each row's result as it comes (see BulkRunDialog).
+ */
+export type BulkAction<TData> = {
+  /** A message function, e.g. `m.table_delete`. */
+  label: () => string;
+  icon: LucideIcon;
+  destructive?: boolean;
+  /**
+   * Runs for one row at a time, a few rows at once. What it throws is that row's failure, shown under it, so an API
+   * call passes `silent: true` to leave out its own toast.
+   */
+  run: (row: TData) => Promise<unknown>;
+};
+
 /** Totals over the whole list (not just this page), sent with it. */
 export type TableAdditional = Record<string, number>;
 
